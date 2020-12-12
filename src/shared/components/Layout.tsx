@@ -1,9 +1,12 @@
 import React, { FC } from 'react'
 import { Flex } from 'baselift'
 import { useTheme } from '../../theme/ThemeContext'
+import { Header } from './Header'
 
 export const Layout: FC = ({ children, ...other }) => {
-  const { theme } = useTheme()
+  const { theme, isDarkMode } = useTheme()
+
+  const headerBlockSize = '4rem'
 
   return (
     <Flex
@@ -12,9 +15,15 @@ export const Layout: FC = ({ children, ...other }) => {
         minWidth: '320px',
         flexDirection: 'column',
         color: theme.colors.neutral[100],
-        background: theme.colors.neutral[10],
+        background: isDarkMode ? theme.colors.neutral[10] : theme.colors.neutral[0],
       }}
     >
+      <Header
+        css={{
+          zIndex: 2,
+          blockSize: headerBlockSize,
+        }}
+      />
       <main
         css={{
           zIndex: 1,
@@ -24,10 +33,10 @@ export const Layout: FC = ({ children, ...other }) => {
           alignItems: 'center',
           inlineSize: '100%',
           blockSize: '100%',
+          paddingBlockStart: headerBlockSize,
         }}
         {...other}
       >
-        <div aria-hidden="true" tabIndex={-1} id="main-content" />
         {children}
       </main>
     </Flex>

@@ -11,7 +11,7 @@ const buildSpace = (space: typeof theme.space) => {
 
   return Object.assign(
     (...args: ('0' | keyof typeof values)[]) =>
-      args.map(s => (s === '0' ? '0' : values[s])).join(' '),
+      args.map(s => (s === '0' ? '0' : spaces[s])).join(' '),
     spaces
   )
 }

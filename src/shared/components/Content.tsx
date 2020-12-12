@@ -15,7 +15,7 @@ export const Content: FC = props => {
         alignItems: 'center',
         width: `calc(100% - ${theme.space.md} * 2)`,
         maxWidth: '64rem',
-        margin: theme.space('md', 'sm', 'lg'),
+        margin: theme.space('md', 'md', 'lg'),
       }}
       {...props}
     />

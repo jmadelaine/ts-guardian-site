@@ -1,17 +1,17 @@
 const lightModeColors = {
-  primary: '#3ee681',
-  secondary: '#ffff66',
+  primary: '#32E379',
+  secondary: '#FFFF59',
   neutral: {
     base: '#ffffff',
-    contrast: '#232b33',
+    contrast: '#171c21',
   },
 }
 
 const darkModeColors: typeof lightModeColors = {
-  primary: '#3ee681',
-  secondary: '#ffff66',
+  primary: '#30DB75',
+  secondary: '#F7F757',
   neutral: {
-    base: '#232b33',
+    base: '#171c21',
     contrast: '#ffffff',
   },
 }
@@ -20,15 +20,15 @@ const fontSizes = {
   base: 1,
   unit: 'rem',
   values: {
-    xxs: 0.5625,
-    xs: 0.6875,
-    sm: 0.8125,
+    xxs: 0.375,
+    xs: 0.5,
+    sm: 0.75,
     md: 1,
-    lg: 1.1875,
-    xl: 1.5,
-    xxl: 1.875,
-    xxxl: 2.5,
-    xxxxl: 3.25,
+    lg: 1.4375,
+    xl: 2,
+    xxl: 2.8125,
+    xxxl: 4,
+    xxxxl: 5.625,
   },
 }
 
@@ -39,8 +39,8 @@ const space = {
     xs: 0.5,
     sm: 1,
     md: 2,
-    lg: 3,
-    xl: 6,
+    lg: 4,
+    xl: 8,
   },
 }
 

@@ -12,7 +12,7 @@ const _importFont = fontUrl => {
 }
 
 export function onClientEntry() {
-  _importFont('https://fonts.googleapis.com/css?family=Inter:300,400,700&display=swap')
+  _importFont('https://fonts.googleapis.com/css?family=Inter:300,400,500,700&display=swap')
   _importFont('https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700&display=swap')
 }
 
