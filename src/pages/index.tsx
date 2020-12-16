@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { useTheme } from '../theme/ThemeContext'
 import { Block, Flex, Stack, Text } from 'baselift'
 import { Trans } from 'react-i18next'
+import { GuardBackgroundText } from '../pages_files/home/GuardBackground'
 
 const HomePage: FC<PageProps> = () => {
   const { t } = useI18n({ t9nNamespace: 'home' })
@@ -27,54 +28,69 @@ const TopBlurb = () => {
   const { theme } = useTheme()
 
   return (
-    <Content>
-      <Block
-        css={{
-          paddingTop: theme.space.xl,
-          inlineSize: '100%',
-        }}
-      >
-        <Stack
+    <Flex
+      css={{
+        inlineSize: '100%',
+        justifyContent: 'center',
+      }}
+    >
+      <GuardBackgroundText />
+      <Content>
+        <Block
           css={{
-            padding: theme.space('xl', 'lg'),
+            paddingTop: theme.space.xl,
+            inlineSize: '100%',
           }}
-          direction="block"
-          gap={theme.space.md}
         >
-          <Text
-            element="h1"
+          <Stack
             css={{
-              fontSize: theme.fontSizes.xxl,
-              lineHeight: theme.fontSizes.xxl,
-              letterSpacing: '-0.0625rem',
-              fontWeight: 'bold',
+              padding: theme.space('xl', 'lg'),
             }}
+            direction="block"
+            gap={theme.space.md}
           >
-            <Trans
-              i18nKey="home:title"
-              components={{
-                br: <br />,
+            <Text
+              element="h1"
+              css={{
+                fontSize: theme.fontSizes.xxl,
+                lineHeight: theme.fontSizes.xxl,
+                letterSpacing: '-0.0625rem',
+                fontWeight: 'bold',
               }}
-            />
-          </Text>
-          <Text
-            css={{
-              fontSize: theme.fontSizes.lg,
-            }}
-          >
-            {t('subtitle')}
-          </Text>
-          <Stack gap={theme.space.md}>
-            <ResponsiveButton isPrimary={true} to={'/docs'}>
-              {t('get_started')}
-            </ResponsiveButton>
-            <ResponsiveButton to={'https://github.com/jmadelaine/ts-guardian'}>
-              {t('github')}
-            </ResponsiveButton>
+            >
+              <Trans
+                i18nKey="home:title"
+                components={{
+                  br: <br />,
+                  highlight: (
+                    <span
+                      css={{
+                        color: theme.colors.primary.base,
+                      }}
+                    />
+                  ),
+                }}
+              />
+            </Text>
+            <Text
+              css={{
+                fontSize: theme.fontSizes.lg,
+              }}
+            >
+              {t('subtitle')}
+            </Text>
+            <Stack gap={theme.space.md}>
+              <ResponsiveButton isPrimary={true} to={'/docs'}>
+                {t('get_started')}
+              </ResponsiveButton>
+              <ResponsiveButton to={'https://github.com/jmadelaine/ts-guardian'}>
+                {t('github')}
+              </ResponsiveButton>
+            </Stack>
           </Stack>
-        </Stack>
-      </Block>
-    </Content>
+        </Block>
+      </Content>
+    </Flex>
   )
 }
 
@@ -148,7 +164,7 @@ const Principles = () => {
           css={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr 1fr',
-            gap: theme.space.md,
+            gap: theme.space.lg,
             padding: theme.space('xl', 'lg'),
           }}
         >
@@ -218,7 +234,7 @@ const LiveExample = () => {
         }}
         direction="block"
         inlineAlign="center"
-        gap={theme.space.md}
+        gap={theme.space.lg}
       >
         <Text
           element="h2"
@@ -229,7 +245,18 @@ const LiveExample = () => {
         >
           {t('live_example_title')}
         </Text>
-        {/* <iframe src={'https://codesandbox.io/embed/romantic-dawn-s80me'} /> */}
+        <iframe
+          src="https://codesandbox.io/s/ts-guardian-try-it-out-rj4yn?file=/index.ts&autoresize=1&fontsize=16&theme=dark"
+          title="jonnymadelaine/ts-guardian"
+          sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
+          css={{
+            inlineSize: '100%',
+            blockSize: '80vh',
+            borderRadius: '0.5rem',
+            position: 'relative',
+            zIndex: 0,
+          }}
+        />
       </Stack>
     </Content>
   )

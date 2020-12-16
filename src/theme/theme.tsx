@@ -1,6 +1,6 @@
 const lightModeColors = {
-  primary: '#32E379',
-  secondary: '#FFFF59',
+  primary: '#30DB75',
+  secondary: '#F7F757',
   neutral: {
     base: '#ffffff',
     contrast: '#171c21',

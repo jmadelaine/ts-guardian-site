@@ -14,7 +14,7 @@ export const Content: FC = props => {
         flexDirection: 'column',
         alignItems: 'center',
         width: `calc(100% - ${theme.space.md} * 2)`,
-        maxWidth: '64rem',
+        maxWidth: '80rem',
         margin: theme.space('md', 'md', 'lg'),
       }}
       {...props}
