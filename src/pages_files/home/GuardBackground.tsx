@@ -25,6 +25,8 @@ const shuffle = (array: any[]) => {
 }
 
 const guardText = [
+  `isInstanceOf(RegExp)`,
+  `isInstanceOf(Date)`,
   `is([isString, isNumber])`,
   `is([isBoolean, isBoolean])`,
   `is([isNumber, isStringOrUndefined])`,
